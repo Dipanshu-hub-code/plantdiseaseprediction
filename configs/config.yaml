@@ -1,0 +1,33 @@
+project:
+  name: "PlantGuard AI"
+  random_seed: 42
+
+data:
+  raw_dir: "dataset/raw"
+  train_dir: "dataset/train"
+  val_dir: "dataset/validation"
+  test_dir: "dataset/test"
+  img_size: 224
+  train_frac: 0.70
+  val_frac: 0.15
+  test_frac: 0.15
+  batch_size: 32
+  num_workers: 0
+
+training:
+  head_epochs: 3
+  finetune_epochs: 4
+  head_lr: 0.001
+  finetune_lr: 0.0002
+  early_stopping_patience: 3
+
+inference:
+  confidence_threshold: 0.60
+  top_k: 3
+
+paths:
+  artifacts_dir: "artifacts"
+  reports_dir: "reports"
+  best_model: "artifacts/best_model.pth"
+  class_names: "artifacts/class_names.json"
+  model_metrics: "artifacts/model_metrics.json"

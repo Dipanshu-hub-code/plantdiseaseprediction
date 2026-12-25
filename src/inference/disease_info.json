@@ -1,0 +1,172 @@
+{
+  "Tomato___Early_blight": {
+    "plant": "Tomato",
+    "condition": "Early Blight",
+    "description": "Fungal disease caused by Alternaria solani, commonly affecting older lower leaves first.",
+    "symptoms": [
+      "Dark brown to black spots with concentric target-like rings",
+      "Yellowing halo surrounding older leaf lesions",
+      "Premature leaf drop starting from the base of the plant"
+    ],
+    "causes": "Alternaria solani fungus favored by warm temperatures, high humidity, and overhead watering.",
+    "prevention": [
+      "Practice 2–3 year crop rotation with non-solanaceous crops",
+      "Water at the soil base rather than wetting foliage",
+      "Use disease-free seeds or resistant tomato cultivars"
+    ],
+    "management": [
+      "Remove and dispose of heavily infected lower leaves",
+      "Improve plant spacing and airflow",
+      "Consult local agricultural extension guidance for crop-specific fungicide options"
+    ]
+  },
+  "Tomato___Late_blight": {
+    "plant": "Tomato",
+    "condition": "Late Blight",
+    "description": "Destructive oomycete disease caused by Phytophthora infestans that spreads rapidly in cool, wet weather.",
+    "symptoms": [
+      "Large, irregular water-soaked dark green to brown-black blotches",
+      "White fuzzy mold growth on leaf undersides during humid conditions",
+      "Rapid browning and collapse of leaves and stems"
+    ],
+    "causes": "Phytophthora infestans oomycete spread by wind-borne spores and prolonged leaf wetness.",
+    "prevention": [
+      "Avoid overhead irrigation late in the day",
+      "Eliminate volunteer tomato and potato plants",
+      "Monitor local agricultural blight advisories during cool, damp weather"
+    ],
+    "management": [
+      "Remove and bag infected plant tissue immediately (do not compost)",
+      "Increase air circulation around plants",
+      "Seek local extension recommendations promptly due to rapid spread"
+    ]
+  },
+  "Tomato___Bacterial_spot": {
+    "plant": "Tomato",
+    "condition": "Bacterial Spot",
+    "description": "Bacterial infection affecting leaves, stems, and fruit, common in warm and rainy climates.",
+    "symptoms": [
+      "Small, dark, water-soaked circular spots on leaves",
+      "Spots may turn dark brown/black and cause yellowing around clusters",
+      "Shot-hole appearance as dead tissue falls out"
+    ],
+    "causes": "Xanthomonas bacteria spread by splashing rain, contaminated tools, or infected transplants.",
+    "prevention": [
+      "Use certified pathogen-free seeds and transplants",
+      "Sanitize pruning tools between plants",
+      "Avoid working in the garden when foliage is wet"
+    ],
+    "management": [
+      "Remove severely affected leaves and debris",
+      "Mulch soil to reduce rain splash onto lower leaves",
+      "Consult university extension resources for approved bactericide/copper guidance"
+    ]
+  },
+  "Tomato___healthy": {
+    "plant": "Tomato",
+    "condition": "Healthy",
+    "description": "The tomato leaf appears healthy with no visible signs of major foliar disease.",
+    "symptoms": [
+      "Uniform green coloration without necrotic spots or halos",
+      "Intact leaf margins and normal turgor"
+    ],
+    "causes": "No disease detected within supported classes.",
+    "prevention": [
+      "Maintain consistent watering at the root zone",
+      "Ensure adequate sunlight and balanced soil nutrition"
+    ],
+    "management": [
+      "Continue routine weekly leaf inspection",
+      "Keep garden beds free of weeds and decaying plant debris"
+    ]
+  },
+  "Potato___Early_blight": {
+    "plant": "Potato",
+    "condition": "Early Blight",
+    "description": "Fungal foliar disease caused by Alternaria solani that reduces photosynthetic leaf area.",
+    "symptoms": [
+      "Dark brown lesions with concentric rings on older leaves",
+      "Yellowing and drying of affected foliage"
+    ],
+    "causes": "Alternaria solani fungus, often aggravated by plant stress, warm weather, and dew.",
+    "prevention": [
+      "Rotate crops and plant certified disease-free seed tubers",
+      "Maintain balanced nitrogen and potassium fertilization"
+    ],
+    "management": [
+      "Remove heavily infected lower foliage where practical",
+      "Irrigate in the morning so leaves dry quickly",
+      "Follow local extension guidance for management thresholds"
+    ]
+  },
+  "Potato___Late_blight": {
+    "plant": "Potato",
+    "condition": "Late Blight",
+    "description": "Severe oomycete disease caused by Phytophthora infestans capable of defoliating potato crops.",
+    "symptoms": [
+      "Dark, water-soaked lesions along leaf tips and margins",
+      "Pale green halos and white sporulation on undersides in high humidity"
+    ],
+    "causes": "Phytophthora infestans spread via infected tubers and airborne spores in cool, moist conditions.",
+    "prevention": [
+      "Plant certified disease-free seed tubers",
+      "Hill soil around plants to protect developing tubers",
+      "Destroy cull piles and volunteer plants"
+    ],
+    "management": [
+      "Remove and destroy infected plants to protect neighboring crops",
+      "Consult regional agricultural extension services immediately"
+    ]
+  },
+  "Potato___healthy": {
+    "plant": "Potato",
+    "condition": "Healthy",
+    "description": "The potato leaf appears healthy with no visible foliar lesions.",
+    "symptoms": [
+      "Even green leaf surface",
+      "No water-soaked or concentric necrotic spots"
+    ],
+    "causes": "No disease detected within supported classes.",
+    "prevention": [
+      "Maintain even soil moisture and well-drained ridges",
+      "Inspect undersides of leaves periodically"
+    ],
+    "management": [
+      "Continue standard crop care and crop rotation practices"
+    ]
+  },
+  "Pepper,_bell___Bacterial_spot": {
+    "plant": "Pepper (Bell)",
+    "condition": "Bacterial Spot",
+    "description": "Common bacterial leaf spot disease in bell peppers causing defoliation and reduced yield.",
+    "symptoms": [
+      "Small water-soaked lesions that turn dark brown or black",
+      "Yellowing and premature dropping of infected leaves"
+    ],
+    "causes": "Xanthomonas species spread by rain splash, wind-driven moisture, and contaminated tools.",
+    "prevention": [
+      "Select resistant bell pepper varieties and clean seed",
+      "Avoid overhead watering and handle plants only when dry"
+    ],
+    "management": [
+      "Remove infected leaves and sanitize tools",
+      "Apply mulch to minimize soil splash and consult extension guidance"
+    ]
+  },
+  "Pepper,_bell___healthy": {
+    "plant": "Pepper (Bell)",
+    "condition": "Healthy",
+    "description": "The bell pepper leaf appears healthy and free of visible disease symptoms.",
+    "symptoms": [
+      "Smooth, vibrant green foliage",
+      "No spotting, curling, or yellowing"
+    ],
+    "causes": "No disease detected within supported classes.",
+    "prevention": [
+      "Provide well-drained soil, steady watering, and good airflow"
+    ],
+    "management": [
+      "Continue regular monitoring for pests and early leaf spots"
+    ]
+  }
+}
