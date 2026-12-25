@@ -4,58 +4,58 @@
   "corrupted_images_skipped": 0,
   "classes": {
     "Pepper,_bell___Bacterial_spot": {
-      "total": 80,
-      "train": 56,
-      "validation": 12,
-      "test": 12
+      "total": 120,
+      "train": 84,
+      "validation": 18,
+      "test": 18
     },
     "Pepper,_bell___healthy": {
-      "total": 80,
-      "train": 56,
-      "validation": 12,
-      "test": 12
+      "total": 120,
+      "train": 84,
+      "validation": 18,
+      "test": 18
     },
     "Potato___Early_blight": {
-      "total": 80,
-      "train": 56,
-      "validation": 12,
-      "test": 12
+      "total": 120,
+      "train": 84,
+      "validation": 18,
+      "test": 18
     },
     "Potato___Late_blight": {
-      "total": 80,
-      "train": 56,
-      "validation": 12,
-      "test": 12
+      "total": 120,
+      "train": 84,
+      "validation": 18,
+      "test": 18
     },
     "Potato___healthy": {
-      "total": 80,
-      "train": 56,
-      "validation": 12,
-      "test": 12
+      "total": 120,
+      "train": 84,
+      "validation": 18,
+      "test": 18
     },
     "Tomato___Bacterial_spot": {
-      "total": 80,
-      "train": 56,
-      "validation": 12,
-      "test": 12
+      "total": 120,
+      "train": 84,
+      "validation": 18,
+      "test": 18
     },
     "Tomato___Early_blight": {
-      "total": 80,
-      "train": 56,
-      "validation": 12,
-      "test": 12
+      "total": 120,
+      "train": 84,
+      "validation": 18,
+      "test": 18
     },
     "Tomato___Late_blight": {
-      "total": 80,
-      "train": 56,
-      "validation": 12,
-      "test": 12
+      "total": 120,
+      "train": 84,
+      "validation": 18,
+      "test": 18
     },
     "Tomato___healthy": {
-      "total": 80,
-      "train": 56,
-      "validation": 12,
-      "test": 12
+      "total": 120,
+      "train": 84,
+      "validation": 18,
+      "test": 18
     }
   }
 }

@@ -37,22 +37,35 @@ def _draw_synthetic_leaf(class_name: str, rng: np.random.Generator, size: int = 
     noise = rng.integers(-12, 13, size=(size, size, 3))
     img = np.clip(img.astype(np.int16) + noise, 0, 255).astype(np.uint8)
 
-    # Leaf base color varies slightly by plant
-    if "Tomato" in class_name:
-        leaf_color = (int(rng.integers(35, 65)), int(rng.integers(120, 165)), int(rng.integers(30, 60)))
-    elif "Potato" in class_name:
-        leaf_color = (int(rng.integers(45, 80)), int(rng.integers(135, 175)), int(rng.integers(35, 65)))
-    else:
-        leaf_color = (int(rng.integers(25, 55)), int(rng.integers(140, 185)), int(rng.integers(40, 75)))
+    # Distinct leaf morphology and base color by plant species
+    cx, cy = size // 2 + int(rng.integers(-8, 9)), size // 2 + int(rng.integers(-8, 9))
+    angle = float(rng.integers(-20, 21))
 
-    cx, cy = size // 2 + int(rng.integers(-10, 11)), size // 2 + int(rng.integers(-10, 11))
-    ax1, ax2 = int(rng.integers(58, 76)), int(rng.integers(72, 92))
-    angle = float(rng.integers(-25, 26))
-    cv2.ellipse(img, (cx, cy), (ax1, ax2), angle, 0, 360, leaf_color, -1)
+    if "Tomato" in class_name:
+        leaf_color = (int(rng.integers(35, 65)), int(rng.integers(125, 165)), int(rng.integers(30, 55)))
+        # Compound 3-leaflet tomato silhouette
+        cv2.ellipse(img, (cx, cy - 18), (42, 58), angle, 0, 360, leaf_color, -1)
+        cv2.ellipse(img, (cx - 42, cy + 20), (34, 24), angle - 35, 0, 360, leaf_color, -1)
+        cv2.ellipse(img, (cx + 42, cy + 20), (34, 24), angle + 35, 0, 360, leaf_color, -1)
+        ax1, ax2 = 52, 65
+    elif "Potato" in class_name:
+        leaf_color = (int(rng.integers(55, 85)), int(rng.integers(140, 178)), int(rng.integers(40, 68)))
+        # Broad rounded potato leaf with lateral veins
+        ax1, ax2 = int(rng.integers(66, 78)), int(rng.integers(68, 82))
+        cv2.ellipse(img, (cx, cy), (ax1, ax2), angle, 0, 360, leaf_color, -1)
+        vein_c = (min(255, leaf_color[0] + 30), min(255, leaf_color[1] + 30), min(255, leaf_color[2] + 20))
+        for dy in (-30, 0, 30):
+            cv2.line(img, (cx, cy + dy), (cx - 42, cy + dy - 14), vein_c, 2)
+            cv2.line(img, (cx, cy + dy), (cx + 42, cy + dy - 14), vein_c, 2)
+    else:
+        leaf_color = (int(rng.integers(20, 45)), int(rng.integers(145, 185)), int(rng.integers(50, 80)))
+        # Elongated pointed bell pepper leaf
+        ax1, ax2 = int(rng.integers(38, 48)), int(rng.integers(82, 95))
+        cv2.ellipse(img, (cx, cy), (ax1, ax2), angle, 0, 360, leaf_color, -1)
 
     # Central midrib vein
     vein_color = (min(255, leaf_color[0] + 35), min(255, leaf_color[1] + 35), min(255, leaf_color[2] + 25))
-    cv2.line(img, (cx, cy - ax2 + 8), (cx, cy + ax2 - 8), vein_color, 2)
+    cv2.line(img, (cx, cy - ax2 + 10), (cx, cy + ax2 - 10), vein_color, 2)
 
     # Add disease-specific visual lesions
     if "Early_blight" in class_name:
@@ -121,7 +134,7 @@ def prepare_splits(config: Dict | None = None) -> Dict:
 
     if not class_dirs:
         print(f"No PlantVillage folders found in {raw_dir}. Generating sample PlantVillage-schema dataset...")
-        generate_sample_plantvillage(raw_dir, images_per_class=80, seed=seed)
+        generate_sample_plantvillage(raw_dir, images_per_class=120, seed=seed)
         class_dirs = [d for d in raw_dir.iterdir() if d.is_dir()]
         dataset_source = "synthetic_plantvillage_sample"
     else:

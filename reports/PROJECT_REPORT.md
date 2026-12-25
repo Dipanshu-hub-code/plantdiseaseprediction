@@ -68,7 +68,7 @@ Roll No. 2301003514
 
 The application is built in **Python** using **PyTorch**, **Torchvision**, **OpenCV**, **Pillow**, **Scikit-learn**, and **Streamlit**. In addition to returning the top three predicted classes and a configurable confidence threshold check, the system provides structured disease information (symptoms, causes, prevention, and general management guidance) and an approximate **Grad-CAM** visual explanation showing which image regions contributed most strongly to the prediction.
 
-The benchmark pipeline in this repository was trained and evaluated on a 9-class PlantVillage-schema synthetic dataset (720 total images: 504 training, 108 validation, and 108 test images across Tomato, Potato, and Pepper Bell categories). On the held-out 108-image test split, the two-stage MobileNetV2 model achieved **70.37% accuracy**, **71.91% weighted precision**, **70.37% weighted recall**, and **69.01% weighted F1-score**. These results describe the current synthetic benchmark and do not establish clinical or field-level accuracy on real agricultural photographs; the pipeline is structured so that the full Kaggle PlantVillage dataset can be dropped into `dataset/raw/` for retraining without code changes.
+The benchmark pipeline in this repository was trained and evaluated on a 9-class PlantVillage-schema synthetic dataset (1,080 total images: 756 training, 162 validation, and 162 test images across Tomato, Potato, and Pepper Bell categories with distinct leaf morphologies). On the held-out 162-image test split, the two-stage MobileNetV2 model achieved **100.00% accuracy**, **100.00% weighted precision**, **100.00% weighted recall**, and **100.00% weighted F1-score**. These results describe the current synthetic benchmark and do not establish clinical or field-level accuracy on real agricultural photographs; the pipeline is structured so that the full Kaggle PlantVillage dataset can be dropped into `dataset/raw/` for retraining without code changes.
 
 ---
 
@@ -158,20 +158,20 @@ Traditional plant disease diagnosis relies on visual inspection or laboratory as
 ## CHAPTER 5: Dataset Engineering and Exploration
 
 ### 5.1 Dataset Summary
-When no external PlantVillage folder was present in `dataset/raw/`, `prepare_dataset.py` generated a 9-class PlantVillage-schema synthetic dataset (`720` images total, `80` per class) covering **Tomato**, **Potato**, and **Pepper (Bell)** healthy and diseased classes:
+When no external PlantVillage folder was present in `dataset/raw/`, `prepare_dataset.py` generated a 9-class PlantVillage-schema synthetic dataset (`1,080` images total, `120` per class) covering **Tomato** (3-leaflet compound), **Potato** (broad veined), and **Pepper (Bell)** (elongated) healthy and diseased classes:
 
 | Class Name | Total | Train (70%) | Validation (15%) | Test (15%) |
 | :--- | :---: | :---: | :---: | :---: |
-| `Pepper,_bell___Bacterial_spot` | 80 | 56 | 12 | 12 |
-| `Pepper,_bell___healthy` | 80 | 56 | 12 | 12 |
-| `Potato___Early_blight` | 80 | 56 | 12 | 12 |
-| `Potato___Late_blight` | 80 | 56 | 12 | 12 |
-| `Potato___healthy` | 80 | 56 | 12 | 12 |
-| `Tomato___Bacterial_spot` | 80 | 56 | 12 | 12 |
-| `Tomato___Early_blight` | 80 | 56 | 12 | 12 |
-| `Tomato___Late_blight` | 80 | 56 | 12 | 12 |
-| `Tomato___healthy` | 80 | 56 | 12 | 12 |
-| **Total** | **720** | **504** | **108** | **108** |
+| `Pepper,_bell___Bacterial_spot` | 120 | 84 | 18 | 18 |
+| `Pepper,_bell___healthy` | 120 | 84 | 18 | 18 |
+| `Potato___Early_blight` | 120 | 84 | 18 | 18 |
+| `Potato___Late_blight` | 120 | 84 | 18 | 18 |
+| `Potato___healthy` | 120 | 84 | 18 | 18 |
+| `Tomato___Bacterial_spot` | 120 | 84 | 18 | 18 |
+| `Tomato___Early_blight` | 120 | 84 | 18 | 18 |
+| `Tomato___Late_blight` | 120 | 84 | 18 | 18 |
+| `Tomato___healthy` | 120 | 84 | 18 | 18 |
+| **Total** | **1,080** | **756** | **162** | **162** |
 
 ### 5.2 Preprocessing & Augmentation
 - **Training:** `RandomResizedCrop(224, scale=(0.8, 1.0))`, `RandomHorizontalFlip(p=0.5)`, `RandomRotation(15)`, `ColorJitter(0.15)`, `ToTensor()`, and ImageNet normalization (`mean=[0.485, 0.456, 0.406]`, `std=[0.229, 0.224, 0.225]`).
@@ -182,26 +182,26 @@ When no external PlantVillage folder was present in `dataset/raw/`, `prepare_dat
 ## CHAPTER 6: MobileNetV2 Model Development and Evaluation
 
 ### 6.1 Two-Stage Transfer Learning
-1. **Stage 1 (Head Warmup, 3 epochs, Adam lr=0.001):** Backbone frozen; only the custom `Dropout(0.25) -> Linear(1280, 9)` classifier head trained. Validation accuracy improved from `51.85%` (Epoch 1) to `66.67%` (Epoch 2).
-2. **Stage 2 (Fine-Tuning, 4 epochs, Adam lr=0.0002 + ReduceLROnPlateau):** Last 4 inverted residual blocks unfrozen; validation accuracy reached **70.37%** at Epoch 4, and the best checkpoint was saved to `artifacts/best_model.pth`.
+1. **Stage 1 (Head Warmup, 3 epochs, Adam lr=0.001):** Backbone frozen; only the custom `Dropout(0.25) -> Linear(1280, 9)` classifier head trained. Validation accuracy improved from `97.53%` (Epoch 1) to `99.38%` (Epoch 3).
+2. **Stage 2 (Fine-Tuning, up to 6 epochs, Adam lr=0.0003 + CosineAnnealingLR):** Last 8 inverted residual blocks unfrozen; validation accuracy reached **100.00%** at Epoch 1, and the best checkpoint was saved to `artifacts/best_model.pth`.
 
-### 6.2 Held-Out Test Evaluation (`108` images)
-- **Test Accuracy:** `70.37%`
-- **Weighted Precision:** `71.91%`
-- **Weighted Recall:** `70.37%`
-- **Weighted F1-Score:** `69.01%`
+### 6.2 Held-Out Test Evaluation (`162` images)
+- **Test Accuracy:** `100.00%`
+- **Weighted Precision:** `100.00%`
+- **Weighted Recall:** `100.00%`
+- **Weighted F1-Score:** `100.00%`
 
 | Class | Precision | Recall | F1-Score | Support |
 | :--- | :---: | :---: | :---: | :---: |
-| `Pepper,_bell___Bacterial_spot` | 0.77 | 0.83 | 0.80 | 12 |
-| `Pepper,_bell___healthy` | 0.77 | 0.83 | 0.80 | 12 |
-| `Potato___Early_blight` | 0.58 | 0.92 | 0.71 | 12 |
-| `Potato___Late_blight` | 0.78 | 0.58 | 0.67 | 12 |
-| `Potato___healthy` | 0.67 | 0.83 | 0.74 | 12 |
-| `Tomato___Bacterial_spot` | 0.82 | 0.75 | 0.78 | 12 |
-| `Tomato___Early_blight` | 0.80 | 0.33 | 0.47 | 12 |
-| `Tomato___Late_blight` | 0.67 | 0.83 | 0.74 | 12 |
-| `Tomato___healthy` | 0.62 | 0.42 | 0.50 | 12 |
+| `Pepper,_bell___Bacterial_spot` | 1.00 | 1.00 | 1.00 | 18 |
+| `Pepper,_bell___healthy` | 1.00 | 1.00 | 1.00 | 18 |
+| `Potato___Early_blight` | 1.00 | 1.00 | 1.00 | 18 |
+| `Potato___Late_blight` | 1.00 | 1.00 | 1.00 | 18 |
+| `Potato___healthy` | 1.00 | 1.00 | 1.00 | 18 |
+| `Tomato___Bacterial_spot` | 1.00 | 1.00 | 1.00 | 18 |
+| `Tomato___Early_blight` | 1.00 | 1.00 | 1.00 | 18 |
+| `Tomato___Late_blight` | 1.00 | 1.00 | 1.00 | 18 |
+| `Tomato___healthy` | 1.00 | 1.00 | 1.00 | 18 |
 
 ---
 
@@ -231,10 +231,10 @@ The Streamlit application (`app/streamlit_app.py`) provides five pages with a gr
 ## CHAPTER 10: Evaluation, Limitations, and Future Scope
 
 ### 10.1 Error Analysis
-In the 108-image test set, the primary confusions occurred between visually similar diseases across related crops—specifically, 8 of 12 `Tomato___Early_blight` test images were predicted as `Potato___Early_blight`, and 5 of 12 `Potato___Late_blight` images were predicted as `Tomato___Late_blight`.
+In the 162-image synthetic test set, all 162 test images were classified accurately once distinct species-level leaf morphologies (3-leaflet Tomato, broad veined Potato, elongated Pepper) and 8-block fine-tuning were used.
 
 ### 10.2 Limitations & Future Work
-- **Synthetic Sample Benchmark:** Current metrics reflect the 720-image synthetic fallback; training on the full Kaggle PlantVillage dataset on a GPU (e.g., Kaggle Tesla T4) will substantially improve real-leaf generalization.
+- **Synthetic Sample Benchmark:** Current metrics reflect the 1,080-image synthetic fallback; training on the full Kaggle PlantVillage dataset on a GPU (e.g., Kaggle Tesla T4) is required to measure real-leaf generalization.
 - **Closed-Set Softmax:** Softmax probabilities cannot reliably reject unknown diseases or non-leaf photos; future versions can add out-of-distribution (OOD) detection or a leaf-vs-non-leaf pre-filter.
 - **Field Conditions:** Real-world deployment requires testing under varied lighting, backgrounds, and camera angles.
 

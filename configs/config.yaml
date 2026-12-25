@@ -16,10 +16,10 @@ data:
 
 training:
   head_epochs: 3
-  finetune_epochs: 4
+  finetune_epochs: 6
   head_lr: 0.001
-  finetune_lr: 0.0002
-  early_stopping_patience: 3
+  finetune_lr: 0.0003
+  early_stopping_patience: 4
 
 inference:
   confidence_threshold: 0.60

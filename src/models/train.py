@@ -143,16 +143,16 @@ def train_model(config: Dict[str, Any] | None = None) -> Dict[str, Any]:
     # Stage 2: Fine-tune top backbone layers
     ft_epochs = int(cfg["training"]["finetune_epochs"])
     if ft_epochs > 0:
-        unfreeze_top_layers(model, num_blocks=4)
+        unfreeze_top_layers(model, num_blocks=8)
         optimizer = torch.optim.Adam(filter(lambda p: p.requires_grad, model.parameters()), lr=float(cfg["training"]["finetune_lr"]))
-        scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, mode="max", factor=0.5, patience=1)
+        scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=ft_epochs)
         patience = int(cfg["training"]["early_stopping_patience"])
         no_improve = 0
 
         for epoch in range(1, ft_epochs + 1):
             tr_loss, tr_acc = _run_epoch(model, train_loader, criterion, device, optimizer)
             va_loss, va_acc = _run_epoch(model, val_loader, criterion, device, None)
-            scheduler.step(va_acc)
+            scheduler.step()
             history["train_loss"].append(tr_loss)
             history["val_loss"].append(va_loss)
             history["train_acc"].append(tr_acc)
