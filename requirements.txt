@@ -1,3 +1,27 @@
+# ==============================================================================
+# PlantGuard AI - Dependencies & Quick Start Instructions
+# ==============================================================================
+# 1. Create & activate a virtual environment:
+#    Windows (PowerShell):
+#      python -m venv .venv
+#      .\.venv\Scripts\Activate.ps1
+#    macOS / Linux:
+#      python3 -m venv .venv
+#      source .venv/bin/activate
+#
+# 2. Install dependencies:
+#      pip install -r requirements.txt
+#
+# 3. Run the Streamlit web application (uses included artifacts/best_model.pth):
+#      streamlit run app/streamlit_app.py
+#
+# 4. (Optional) Run tests / retrain / evaluate:
+#      pytest -v
+#      python -m src.data.prepare_dataset
+#      python -m src.models.train
+#      python -m src.models.evaluate
+# ==============================================================================
+
 torch>=2.2.0
 torchvision>=0.17.0
 numpy>=1.26.0
