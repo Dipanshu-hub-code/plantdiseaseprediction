@@ -1,61 +1,235 @@
 {
-  "dataset_source": "synthetic_plantvillage_sample",
-  "num_classes": 9,
-  "corrupted_images_skipped": 0,
+  "dataset_source": "PlantVillage (balanced) + PlantDoc (in-the-wild)",
+  "num_classes": 38,
+  "corrupted_skipped": 0,
   "classes": {
+    "Apple___Apple_scab": {
+      "train": 146,
+      "validation": 31,
+      "test": 30,
+      "plantdoc_added": 87
+    },
+    "Apple___Black_rot": {
+      "train": 80,
+      "validation": 20,
+      "test": 20,
+      "plantdoc_added": 0
+    },
+    "Apple___Cedar_apple_rust": {
+      "train": 148,
+      "validation": 31,
+      "test": 30,
+      "plantdoc_added": 89
+    },
+    "Apple___healthy": {
+      "train": 150,
+      "validation": 32,
+      "test": 29,
+      "plantdoc_added": 91
+    },
+    "Blueberry___healthy": {
+      "train": 170,
+      "validation": 35,
+      "test": 31,
+      "plantdoc_added": 116
+    },
+    "Cherry_(including_sour)___Powdery_mildew": {
+      "train": 80,
+      "validation": 20,
+      "test": 20,
+      "plantdoc_added": 0
+    },
+    "Cherry_(including_sour)___healthy": {
+      "train": 120,
+      "validation": 27,
+      "test": 30,
+      "plantdoc_added": 57
+    },
+    "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot": {
+      "train": 135,
+      "validation": 29,
+      "test": 24,
+      "plantdoc_added": 68
+    },
+    "Corn_(maize)___Common_rust_": {
+      "train": 171,
+      "validation": 35,
+      "test": 30,
+      "plantdoc_added": 116
+    },
+    "Corn_(maize)___Northern_Leaf_Blight": {
+      "train": 233,
+      "validation": 47,
+      "test": 32,
+      "plantdoc_added": 192
+    },
+    "Corn_(maize)___healthy": {
+      "train": 80,
+      "validation": 20,
+      "test": 20,
+      "plantdoc_added": 0
+    },
+    "Grape___Black_rot": {
+      "train": 128,
+      "validation": 28,
+      "test": 28,
+      "plantdoc_added": 64
+    },
+    "Grape___Esca_(Black_Measles)": {
+      "train": 80,
+      "validation": 20,
+      "test": 20,
+      "plantdoc_added": 0
+    },
+    "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)": {
+      "train": 80,
+      "validation": 20,
+      "test": 20,
+      "plantdoc_added": 0
+    },
+    "Grape___healthy": {
+      "train": 129,
+      "validation": 28,
+      "test": 32,
+      "plantdoc_added": 69
+    },
+    "Orange___Haunglongbing_(Citrus_greening)": {
+      "train": 80,
+      "validation": 20,
+      "test": 20,
+      "plantdoc_added": 0
+    },
+    "Peach___Bacterial_spot": {
+      "train": 80,
+      "validation": 20,
+      "test": 20,
+      "plantdoc_added": 0
+    },
+    "Peach___healthy": {
+      "train": 168,
+      "validation": 35,
+      "test": 29,
+      "plantdoc_added": 112
+    },
     "Pepper,_bell___Bacterial_spot": {
-      "total": 120,
-      "train": 84,
-      "validation": 18,
-      "test": 18
+      "train": 133,
+      "validation": 29,
+      "test": 29,
+      "plantdoc_added": 71
     },
     "Pepper,_bell___healthy": {
-      "total": 120,
-      "train": 84,
-      "validation": 18,
-      "test": 18
+      "train": 126,
+      "validation": 27,
+      "test": 28,
+      "plantdoc_added": 61
     },
     "Potato___Early_blight": {
-      "total": 120,
-      "train": 84,
-      "validation": 18,
-      "test": 18
+      "train": 173,
+      "validation": 36,
+      "test": 28,
+      "plantdoc_added": 117
     },
     "Potato___Late_blight": {
-      "total": 120,
-      "train": 84,
-      "validation": 18,
-      "test": 18
+      "train": 163,
+      "validation": 34,
+      "test": 28,
+      "plantdoc_added": 105
     },
     "Potato___healthy": {
-      "total": 120,
-      "train": 84,
-      "validation": 18,
-      "test": 18
+      "train": 80,
+      "validation": 20,
+      "test": 20,
+      "plantdoc_added": 0
+    },
+    "Raspberry___healthy": {
+      "train": 173,
+      "validation": 36,
+      "test": 27,
+      "plantdoc_added": 116
+    },
+    "Soybean___healthy": {
+      "train": 129,
+      "validation": 28,
+      "test": 28,
+      "plantdoc_added": 65
+    },
+    "Squash___Powdery_mildew": {
+      "train": 185,
+      "validation": 38,
+      "test": 26,
+      "plantdoc_added": 129
+    },
+    "Strawberry___Leaf_scorch": {
+      "train": 80,
+      "validation": 20,
+      "test": 20,
+      "plantdoc_added": 0
+    },
+    "Strawberry___healthy": {
+      "train": 155,
+      "validation": 33,
+      "test": 28,
+      "plantdoc_added": 96
     },
     "Tomato___Bacterial_spot": {
-      "total": 120,
-      "train": 84,
-      "validation": 18,
-      "test": 18
+      "train": 164,
+      "validation": 34,
+      "test": 29,
+      "plantdoc_added": 107
     },
     "Tomato___Early_blight": {
-      "total": 120,
-      "train": 84,
-      "validation": 18,
-      "test": 18
+      "train": 143,
+      "validation": 31,
+      "test": 29,
+      "plantdoc_added": 83
     },
     "Tomato___Late_blight": {
-      "total": 120,
-      "train": 84,
-      "validation": 18,
-      "test": 18
+      "train": 166,
+      "validation": 35,
+      "test": 30,
+      "plantdoc_added": 111
+    },
+    "Tomato___Leaf_Mold": {
+      "train": 153,
+      "validation": 32,
+      "test": 26,
+      "plantdoc_added": 91
+    },
+    "Tomato___Septoria_leaf_spot": {
+      "train": 197,
+      "validation": 40,
+      "test": 31,
+      "plantdoc_added": 148
+    },
+    "Tomato___Spider_mites Two-spotted_spider_mite": {
+      "train": 80,
+      "validation": 20,
+      "test": 20,
+      "plantdoc_added": 0
+    },
+    "Tomato___Target_Spot": {
+      "train": 80,
+      "validation": 20,
+      "test": 20,
+      "plantdoc_added": 0
+    },
+    "Tomato___Tomato_Yellow_Leaf_Curl_Virus": {
+      "train": 139,
+      "validation": 30,
+      "test": 26,
+      "plantdoc_added": 75
+    },
+    "Tomato___Tomato_mosaic_virus": {
+      "train": 118,
+      "validation": 26,
+      "test": 30,
+      "plantdoc_added": 54
     },
     "Tomato___healthy": {
-      "total": 120,
-      "train": 84,
-      "validation": 18,
-      "test": 18
+      "train": 126,
+      "validation": 28,
+      "test": 28,
+      "plantdoc_added": 62
     }
   }
 }
