@@ -6,7 +6,7 @@ dataset/raw/*
 dataset/train/*
 dataset/validation/*
 dataset/test/*
-artifacts/*.pth*
+artifacts/*.pth.bak
 training_output/checkpoints/
 training_output/exported_model/
 training_output/dataset/_extracted_sources/
